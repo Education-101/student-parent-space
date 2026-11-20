@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { request } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { shortDate, t, useLayout } from '../../lib/i18n';
+import { ltr, shortDate, t, useLayout } from '../../lib/i18n';
 import type { History } from '../../lib/types';
 import ChildBar from '../../components/ChildBar';
 import { Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T } from '../../components/ui';
@@ -95,7 +95,7 @@ export default function AbsencesScreen() {
                     )}
                   </Row>
                   <T size={13} muted>
-                    {shortDate(m.date)} · {m.startTime}–{m.endTime} · {m.teacher?.name ?? '—'}
+                    {shortDate(m.date)} · {ltr(`${m.startTime}–${m.endTime}`)} · {m.teacher?.name ?? '—'}
                   </T>
                   {m.note ? <T size={13}>{m.note}</T> : null}
                 </Card>

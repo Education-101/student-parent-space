@@ -37,6 +37,9 @@ export const tn = (n: number, one: string, many: string, values?: Record<string,
   t(n === 1 ? one : many, { n, ...values });
 
 const asDate = (date: string | Date) => (typeof date === 'string' ? new Date(date.length === 10 ? `${date}T00:00:00` : date) : date);
+/** Keeps a time range like "08:00–09:00" in order inside right-to-left text. */
+export const ltr = (text: string) => `\u2066${text}\u2069`;
+
 /** "Mon 16 Nov" */
 export const shortDate = (date: string | Date) =>
   asDate(date).toLocaleDateString(LOCALES[current], { weekday: 'short', day: 'numeric', month: 'short' });

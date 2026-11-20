@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { request } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { dateTime, shortDate, t, useLayout } from '../../lib/i18n';
+import { dateTime, ltr, shortDate, t, useLayout } from '../../lib/i18n';
 import type { Notice } from '../../lib/types';
 import { Card, colors, Empty, ErrorBox, Loading, Row, Screen, T, Title } from '../../components/ui';
 
@@ -19,7 +19,7 @@ const LOOK: Record<Notice['kind'], { icon: keyof typeof Ionicons.glyphMap; color
 const bodyOf = (n: Notice) => {
   const d = n.data;
   if (!d?.date) return n.body;
-  const lesson = [d.subject, shortDate(d.date), d.startTime && d.endTime ? `${d.startTime}–${d.endTime}` : null].filter(Boolean).join(' · ');
+  const lesson = [d.subject, shortDate(d.date), d.startTime && d.endTime ? ltr(`${d.startTime}–${d.endTime}`) : null].filter(Boolean).join(' · ');
   return d.reason ? `${d.reason}\n${lesson}` : lesson;
 };
 
