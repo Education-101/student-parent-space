@@ -6,7 +6,7 @@ import { useAuth } from '../../lib/auth';
 import { getLanguage, t, useLayout } from '../../lib/i18n';
 import type { Lesson, Week } from '../../lib/types';
 import ChildBar from '../../components/ChildBar';
-import { Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T } from '../../components/ui';
+import { Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T, WeekBadge } from '../../components/ui';
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (date: string, n: number) => {
@@ -36,7 +36,7 @@ const LessonCard: React.FC<{ lesson: Lesson; now: boolean }> = ({ lesson, now })
           <T bold size={16} style={{ flexShrink: 1 }}>
             {lesson.subject?.name ?? '—'}
           </T>
-          {now ? <Pill label={t('Now')} color="#fff" bg={colors.primary} /> : lesson.week !== 'EVERY' ? <Pill label={t('Week {w}', { w: lesson.week })} color={colors.amber} bg={colors.amberSoft} /> : null}
+          {now ? <Pill label={t('Now')} color="#fff" bg={colors.primary} /> : lesson.week !== 'EVERY' ? <WeekBadge week={lesson.week} label={t('Week {w}', { w: lesson.week })} /> : null}
         </Row>
         <Row gap={6}>
           <Ionicons name="person-outline" size={14} color={colors.muted} />
@@ -113,10 +113,14 @@ export default function TimetableScreen() {
             {data ? t('Week of {date}', { date: label(data.monday, { day: 'numeric', month: 'long' }) }) : t('Timetable')}
           </T>
           {data && (
-            <T size={12} muted style={{ textAlign: 'center' }}>
-              {t('Week {w}', { w: data.week })}
-              {data.monday <= today && today <= addDays(data.monday, 6) ? ` · ${t('this week')}` : ''}
-            </T>
+            <View style={{ alignItems: 'center', gap: 2, marginTop: 4 }}>
+              <WeekBadge week={data.week} label={t('Week {w}', { w: data.week })} />
+              {data.monday <= today && today <= addDays(data.monday, 6) && (
+                <T size={12} muted style={{ textAlign: 'center' }}>
+                  {t('this week')}
+                </T>
+              )}
+            </View>
           )}
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={t('Next week')} onPress={() => shiftWeek(1)} hitSlop={10}>
