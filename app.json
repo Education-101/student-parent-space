@@ -1,13 +1,14 @@
 {
   "expo": {
-    "name": "Education-Family",
-    "slug": "Education-Family",
+    "name": "EduManage Family",
+    "slug": "education-family",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.edumanage.family"
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +17,28 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.edumanage.family"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "color": "#4F46E5"
+        }
+      ]
+    ],
+    "scheme": "edumanage-family",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {}
     }
   }
 }
