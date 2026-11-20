@@ -46,10 +46,17 @@ sign-in screen or in Settings.
    npm run web        # or try it in the browser
    ```
 
-3. On the phone, open **School server** under the sign-in form and enter your
-   computer's address, e.g. `http://192.168.1.6:4000` (`ipconfig` shows it).
-   In the browser it is `http://127.0.0.1:4000` already. You can also set it
-   once with `EXPO_PUBLIC_API_URL=http://192.168.1.6:4000 npm start`.
+3. The app reaches the server at the address it was started with. For a phone
+   on the Wi-Fi, start it with your computer's address (`ipconfig` shows it):
+
+   ```bash
+   EXPO_PUBLIC_API_URL=http://192.168.1.6:4000 npm start
+   ```
+
+   (PowerShell: `$env:EXPO_PUBLIC_API_URL="http://192.168.1.6:4000"; npm.cmd start`)
+
+   For the school's real app, build it with the school's internet address the
+   same way; people never type an address.
 
 4. Sign in (filled in for you in development builds; password `demo-password`):
 
