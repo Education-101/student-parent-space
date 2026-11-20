@@ -33,6 +33,8 @@ export interface Lesson {
 export interface Week {
   monday: string; // YYYY-MM-DD
   week: 'A' | 'B';
+  /** false until the school publishes its timetable from the desktop app */
+  published: boolean;
   days: number[];
   lessons: Lesson[];
 }

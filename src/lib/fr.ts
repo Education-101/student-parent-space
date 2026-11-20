@@ -55,4 +55,5 @@ export const fr: Record<string, string> = {
   Children: 'Enfants',
   Language: 'Langue',
   'Change my password': 'Changer mon mot de passe',
+  'The school has not published the timetable yet. It appears here as soon as it does.': "L'établissement n'a pas encore publié l'emploi du temps. Il apparaîtra ici dès qu'il le fera.",
 };

@@ -161,7 +161,9 @@ export default function TimetableScreen() {
               {label(day, { weekday: 'long', day: 'numeric', month: 'long' })}
             </T>
           )}
-          {!child?.class ? (
+          {!data.published ? (
+            <Empty text={t('The school has not published the timetable yet. It appears here as soon as it does.')} />
+          ) : !child?.class ? (
             <Empty text={t('Not in a class yet: the timetable appears once the school places the student in a class.')} />
           ) : lessons.length === 0 ? (
             <Empty text={t('No lessons this day.')} />

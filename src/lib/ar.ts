@@ -53,4 +53,5 @@ export const ar: Record<string, string> = {
   Children: 'الأبناء',
   Language: 'اللغة',
   'Change my password': 'تغيير كلمة المرور',
+  'The school has not published the timetable yet. It appears here as soon as it does.': 'لم تنشر المؤسسة جدول الحصص بعد. سيظهر هنا فور نشره.',
 };
