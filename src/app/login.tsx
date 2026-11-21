@@ -9,11 +9,6 @@ import type { Space } from '../lib/types';
 import LanguageSelect from '../components/LanguageSelect';
 import { Button, Card, colors, ErrorBox, Field, KeyboardScroll, Row, T } from '../components/ui';
 
-/** Filled in for the demo accounts, in development builds only. */
-const DEMO: Record<Space, { login: string; password: string }> | null = __DEV__
-  ? { student: { login: 'student@demo.school', password: 'demo-password' }, parent: { login: 'parent@demo.school', password: 'demo-password' } }
-  : null;
-
 const SPACES: { id: Space; icon: keyof typeof Ionicons.glyphMap; label: string; hint: string }[] = [
   { id: 'student', icon: 'school-outline', label: 'Student space', hint: 'Your timetable and absences' },
   { id: 'parent', icon: 'people-outline', label: 'Parent space', hint: 'Follow your children' },
@@ -24,8 +19,8 @@ export default function Login() {
   const { user, signIn } = useAuth();
   const { row } = useLayout();
   const [space, setSpace] = useState<Space>('parent');
-  const [login, setLogin] = useState(DEMO?.parent.login ?? '');
-  const [password, setPassword] = useState(DEMO?.parent.password ?? '');
+  const [login, setLogin] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -34,10 +29,6 @@ export default function Login() {
   const choose = (next: Space) => {
     setSpace(next);
     setError(null);
-    if (DEMO) {
-      setLogin(DEMO[next].login);
-      setPassword(DEMO[next].password);
-    }
   };
 
   const submit = async () => {
