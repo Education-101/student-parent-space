@@ -38,7 +38,15 @@
       "typedRoutes": true
     },
     "extra": {
-      "eas": {}
-    }
+      "eas": {
+        "projectId": "0655ee16-a4ae-49ba-b538-c05d085983c1"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
+    },
+    "owner": "hazem001"
   }
 }
