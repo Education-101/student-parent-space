@@ -1,5 +1,6 @@
 /** French, keyed by the English text. */
 export const fr: Record<string, string> = {
+  'Enter your password': 'Saisissez votre mot de passe',
   'The server sent an unexpected answer ({status})': 'Le serveur a envoyé une réponse inattendue ({status})',
   'Cannot reach the school server. Check the internet connection.': "Impossible de joindre le serveur de l'établissement. Vérifiez la connexion internet.",
   'Class {name}': 'Classe {name}',

@@ -1,5 +1,6 @@
 /** Arabic, keyed by the English text. */
 export const ar: Record<string, string> = {
+  'Enter your password': 'أدخل كلمة المرور',
   'The server sent an unexpected answer ({status})': 'أرسل الخادم ردًا غير متوقع ({status})',
   'Cannot reach the school server. Check the internet connection.': 'تعذّر الوصول إلى خادم المؤسسة. تحقّق من الاتصال بالإنترنت.',
   'Class {name}': 'القسم {name}',
