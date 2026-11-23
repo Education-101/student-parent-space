@@ -1,5 +1,9 @@
 /** Arabic, keyed by the English text. */
 export const ar: Record<string, string> = {
+  'Show password': 'إظهار كلمة المرور',
+  'Hide password': 'إخفاء كلمة المرور',
+  'At least 8 characters': '8 أحرف على الأقل',
+  'Type it again': 'أعد كتابتها',
   'Enter your password': 'أدخل كلمة المرور',
   'The server sent an unexpected answer ({status})': 'أرسل الخادم ردًا غير متوقع ({status})',
   'Cannot reach the school server. Check the internet connection.': 'تعذّر الوصول إلى خادم المؤسسة. تحقّق من الاتصال بالإنترنت.',
